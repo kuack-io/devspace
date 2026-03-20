@@ -65,7 +65,7 @@ dev:
     patches:
       - op: replace
         path: spec.containers[0].image
-        value: golang:1.25
+        value: golang:1.27
       - op: add
         path: spec.containers[0].workingDir
         value: /app
@@ -208,5 +208,14 @@ hooks:
     container:
       labelSelector:
         app.kubernetes.io/name: kuack-agent
+    events:
+      - after:deploy:kuack
+  - name: wait-for-registry
+    wait:
+      running: true
+      timeout: 120
+    container:
+      labelSelector:
+        app.kubernetes.io/name: kuack-registry
     events:
       - after:deploy:kuack
